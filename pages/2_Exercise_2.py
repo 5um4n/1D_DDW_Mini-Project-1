@@ -15,16 +15,18 @@ def sort_numbers():
     numbers: str = st.session_state.numbers
 
     # Create the list of integers from the string
-    # array_int: list[int] = None
+    str_list = numbers.split(",")
+    array_int: list[int] = []
+    for i in str_list:
+        array_int.append(int(i))
 
     # call my_sort() to sort the list of integers
+    my_sort(array_int)
 
     # call create_string() to convert the list to a single string
-    # array_str: str = None
+    array_str = create_string(array_int)
 
     # store into session_state
-
-    ### your code ###
 
     st.session_state['sorted_numbers'] = array_str
 
@@ -44,13 +46,12 @@ st.text_input("Enter integers separated by comma:", key="numbers")
 # TODO: Task 2
 #
 # Create a button which calls sort_numbers when it is clicked.
-# st.button(something, on_click=something)
+st.button("Sort Numbers", on_click=sort_numbers)
 
 # Display the sorted_numbers from the session_state in this format:
 # Sorted Numbers: ...
-# st.write(your code here)
+st.write(f"Sorted Numbers: {st.session_state['sorted_numbers']}")
 
 # Create a button which calls clear() when it is clicked
-# st.button(your code here)
+st.button("Clear", on_click=clear)
 
-### your code ###
