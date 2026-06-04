@@ -13,14 +13,12 @@ def generate():
     # TODO: Task 1
     #
     # replace the None to call the gen_random_int() function
-    # array: list[int] = None
+    array: list[int] = gen_random_int()
 
     # call create_string() function to convert the list to a single string
-    # array_str: str = None
+    array_str: str = create_string(array)
 
     # store into session_state
-    ### your code ###
-
     st.session_state['numbers'] = array_str
 
 
@@ -31,16 +29,17 @@ def sort_generated_numbers():
     numbers: str = st.session_state.numbers
 
     # Write code to create a list of integers
-    # array_int: list[int] = None
+    # Turn the string back into a list of ints so we can actually sort it
+    # Splitting by spaces (change to ',' if the string is comma-separated)
+    array_int: list[int] = [int(x) for x in numbers.split() if x.strip()]
 
     # Sort the list using my_sort() function
+    sorted_array = my_sort(array_int)
 
     # convert the list to a single string by calling create_string() funcation
-    # array_str: str = None
+    array_str: str = create_string(sorted_array)
 
     # store in session_state
-    ### your code ###
-
     st.session_state['sorted_numbers'] = array_str
 
 
@@ -63,14 +62,12 @@ st.write("Generated Numbers:", st.session_state['numbers'])
 #
 # Write code to create a button called "Sort" and
 # bind it to sort_generated_numbers() function
-# st.button(your code here)
+st.button("Sort", on_click=sort_generated_numbers)
 
 # Write a code to display the sorted numbers in this format:
 # Sorted Numbers: list of numbers
 # use session_state called sorted_numbers to pass the data
-# st.write(your code here)
-
-### your code ###
+st.write("Sorted Numbers:", st.session_state['sorted_numbers'])
 
 # this code is provided to clear the page
 st.button("Clear", on_click=clear)
