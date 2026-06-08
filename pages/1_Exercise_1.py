@@ -9,17 +9,23 @@ st.set_page_config(
 st.header("Exercise 1")
 
 
+
 def generate():
     # TODO: Task 1
     #
+    seed = int(datetime.now().timestamp())
+
     # replace the None to call the gen_random_int() function
-    array: list[int] = gen_random_int()
+    array: list[int] = gen_random_int(10, seed)
 
     # call create_string() function to convert the list to a single string
     array_str: str = create_string(array)
 
     # store into session_state
     st.session_state['numbers'] = array_str
+
+
+
 
 
 def sort_generated_numbers():
@@ -31,7 +37,9 @@ def sort_generated_numbers():
     # Write code to create a list of integers
     # Turn the string back into a list of ints so we can actually sort it
     # Splitting by spaces (change to ',' if the string is comma-separated)
-    array_int: list[int] = [int(x) for x in numbers.split() if x.strip()]
+    
+    numbers = numbers.rstrip(".")
+    array_int = [int(x.strip()) for x in numbers.split(",")]
 
     # Sort the list using my_sort() function
     sorted_array = my_sort(array_int)
@@ -57,6 +65,8 @@ if 'sorted_numbers' not in st.session_state:
 st.button("Generate", on_click=generate)
 
 st.write("Generated Numbers:", st.session_state['numbers'])
+
+
 
 # TODO: Task 3
 #

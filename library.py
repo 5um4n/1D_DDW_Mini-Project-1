@@ -1,40 +1,84 @@
-'''
+
 import random
 
 
 def gen_random_int(number: int, seed: int) -> list[int]:
-    pass
-    ### your code ###
+    result = list(range(number))
+    
+    ###
+    random.seed(seed)
+    random.shuffle(result)
+    ###
+    
+    return result
+
 
 
 def create_string(array: list[int]) -> str:
-    pass
-    ### your code ###
-
-'''
-
-def my_sort(array):
     
-    def partition(lis, L, R):
-        i, j = L, L 
-        pivot = lis[R] 
-        while j < R:
-            if lis[j] < pivot:
-                lis[i], lis[j] = lis[j], lis[i] 
-                i += 1
-            j += 1 
-        lis[R], lis[i] = lis[i], lis[R] 
-        return i
+    return ", ".join(str(num) for num in array) + '.' #converts the sorted list of int into a comma-separated string
 
-    def my_sort_helper(lis, L, R):
-        if L < R:
-            p = partition(lis, L, R) #
-            my_sort_helper(lis, L, p-1) 
-            my_sort_helper(lis, p+1, R)
-            
+
+
+
+def my_sort(array): #used bubble sort version 1 
+    
     n = len(array)
-    my_sort_helper(array, 0, n-1)
 
-array = [0, 1, 2,4, 3, 7, 9, 11] 
-my_sort(array)
-print(array)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if array[j] > array[j + 1]:
+                array[j], array[j + 1] = array[j + 1], array[j]
+    
+    return array 
+
+
+
+def bucket_sort(arr):
+    # handle small input
+    if len(arr) <= 1:
+        return arr
+
+    # find min and max manually
+    min_val = arr[0]
+    max_val = arr[0]
+
+    for num in arr:
+        if num < min_val:
+            min_val = num
+        if num > max_val:
+            max_val = num
+
+    # if all same
+    if min_val == max_val:
+        return arr
+
+    bucket_count = len(arr)
+    buckets = [[] for _ in range(bucket_count)]
+
+    # scatter into buckets
+    val_range = max_val - min_val
+
+    for num in arr:
+        index = int((num - min_val) / val_range * (bucket_count - 1))
+        buckets[index].append(num)
+
+    # gather using MANUAL ORDERING
+    result = []
+
+    for bucket in buckets:
+        for num in bucket:
+
+            # insert into result in correct position
+            inserted = False
+
+            for i in range(len(result)):
+                if num < result[i]:
+                    result.insert(i, num)
+                    inserted = True
+                    break
+
+            if not inserted:
+                result.append(num)
+
+    return result
