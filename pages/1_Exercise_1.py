@@ -1,6 +1,7 @@
 import streamlit as st
 from datetime import datetime
-from library import gen_random_int, create_string, my_sort
+from library import *
+# gen_random_int, create_string, my_sort
 
 st.set_page_config(
     page_title="Exercise 1"
