@@ -1,49 +1,117 @@
 import streamlit as st
-from library import bucket_sort_categories
+from library import bucket_sort
 
-st.title("SHEIN Category Sorter")
+products = [
+    {
+        "name": "Floral Maxi Dress",
+        "category": "Women's Dress",
+        "category_code": 1
+    },
+    {
+        "name": "Mini Party Dress",
+        "category": "Women's Dress",
+        "category_code": 1
+    },
+    {
+        "name": "Cargo Pants",
+        "category": "Women's Bottoms",
+        "category_code": 2
+    },
+    {
+        "name": "Pleated Skirt",
+        "category": "Women's Bottoms",
+        "category_code": 2
+    },
+    {
+        "name": "Crop Top",
+        "category": "Women's Tops",
+        "category_code": 3
+    },
+    {
+        "name": "Ribbed Tank Top",
+        "category": "Women's Tops",
+        "category_code": 3
+    },
+    {
+        "name": "Graphic Hoodie",
+        "category": "Women's Sweatshirt & Hoodies",
+        "category_code": 4
+    },
+    {
+        "name": "Oversized Hoodie",
+        "category": "Women's Sweatshirt & Hoodies",
+        "category_code": 4
+    }
+]
 
-if "categories" not in st.session_state:
-    st.session_state.categories = []
+
+st.title("Clothing Browser")
+
+if "products" not in st.session_state:
+    st.session_state.products = products.copy()
 
 if "original" not in st.session_state:
-    st.session_state.original = []
+    st.session_state.original = products.copy()
 
-category = st.text_input(
-    "Enter Clothing Category"
-)
+st.subheader("Products")
 
-if st.button("Add Category"):
+for product in st.session_state.products:
 
-    if category != "":
+    st.write(
+        f"**{product['name']}**"
+    )
 
-        st.session_state.categories.append(category)
+    st.write(
+        f"Category: {product['category']}"
+    )
 
-        st.session_state.original = (
-            st.session_state.categories.copy()
-        )
+    st.write("---")
 
-st.subheader("Website Categories")
-
-for item in st.session_state.categories:
-    st.write(item)
 
 col1, col2 = st.columns(2)
 
 with col1:
 
-    if st.button("Sort Categories"):
+    if st.button("Sort by Category"):
 
-        st.session_state.categories = (
-            bucket_sort_categories(
-                st.session_state.categories
-            )
-        )
+        # Extract category codes
+        codes = []
+
+        for product in st.session_state.products:
+            codes.append(product["category_code"])
+
+        # Sort codes using Bucket Sort
+        sorted_codes = bucket_sort(codes)
+
+        # Rebuild sorted product list
+        sorted_products = []
+
+        used_indices = []
+
+        for code in sorted_codes:
+
+            for index in range(
+                len(st.session_state.products)
+            ):
+
+                product = st.session_state.products[index]
+
+                if (
+                    product["category_code"] == code
+                    and index not in used_indices
+                ):
+
+                    sorted_products.append(product)
+                    used_indices.append(index)
+                    break
+
+        st.session_state.products = sorted_products
 
 with col2:
 
-    if st.button("Restore Original"):
+    if st.button("Reset"):
 
-        st.session_state.categories = (
+        st.session_state.products = (
             st.session_state.original.copy()
         )
+        
