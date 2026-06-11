@@ -17,8 +17,13 @@ def sort_numbers():
     # Create the list of integers from the string
     str_list = numbers.split(",")
     array_int: list[int] = []
-    for i in str_list:
-        array_int.append(int(i))
+
+for x in str_list:
+
+    x = x.strip()
+
+    if x != "":
+        array_int.append(int(x))
 
     # call my_sort() to sort the list of integers
     my_sort(array_int)
