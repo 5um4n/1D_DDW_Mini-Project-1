@@ -10,7 +10,6 @@ if "current_items" not in st.session_state:
 item_name = st.text_input("(っ◔◡◔)っ ♥ Enter your clothing item: ♥")
 
 def is_valid_input(name):
-    # Only letters and spaces allowed
     return name.replace(" ", "").isalpha()
 
 if st.button("Add Item"):
@@ -20,7 +19,6 @@ if st.button("Add Item"):
         st.warning("Only letters and spaces are allowed.")
     else:
         demographic, category, subcategory = classify_item(item_name)
-        # Reject if still "Others"
         if category == "Others":
             st.warning("Item not recognized as clothing.")
         else:
@@ -30,10 +28,14 @@ if st.button("Add Item"):
                 "category": category,
                 "subcategory": subcategory
             }
-            if new_item not in st.session_state.current_items:
-                st.session_state.current_items.append(new_item)
-            else:
+            is_duplicate = any(
+                existing["name"].lower() == new_item["name"].lower()
+                for existing in st.session_state.current_items
+            )
+            if is_duplicate:
                 st.warning("Duplicate item not allowed.")
+            else:
+                st.session_state.current_items.append(new_item)
 
 if st.button("Sort"):
     st.session_state.current_items = bucket_sort(st.session_state.current_items)
