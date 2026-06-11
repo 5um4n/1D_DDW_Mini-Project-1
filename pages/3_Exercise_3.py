@@ -1,62 +1,67 @@
 import streamlit as st
-from library import bucket_sort
+from library import bucket_sort, classify_item
 
-st.set_page_config(page_title="Exercise 3")
-st.header("Exercise 3 - Bucket Sort")
+st.title("˚˖𓍢ִ໋❀ 𝒮𝐻𝐼𝒩𝐸 𝒮𝑜𝓇𝓉𝒾𝓃𝑔 𝐻𝒶𝓉 ˚˖𓍢ִ໋❀")
 
-# ----------------------------
-# Input UI
-# ----------------------------
-st.subheader("Enter numbers separated by commas")
 
-numbers_input = st.text_input("Example: 5, 2, 9, 1, 7", key="input")
+if "current_items" not in st.session_state:
+    st.session_state.current_items = []
 
-# ----------------------------
-# Initialize session state
-# ----------------------------
-if "original" not in st.session_state:
-    st.session_state.original = []
+item_name = st.text_input("(っ◔◡◔)っ ♥ Enter your clothing item: ♥")
 
-if "sorted" not in st.session_state:
-    st.session_state.sorted = []
+def is_valid_input(name):
+    # Only letters and spaces allowed
+    return name.replace(" ", "").isalpha()
 
-# ----------------------------
-# Convert input string → list
-# ----------------------------
-def parse_input(text):
-    if not text:
-        return []
+if st.button("Add Item"):
+    if not item_name.strip():
+        st.warning("Please enter a clothing item.")
+    elif not is_valid_input(item_name.strip()):
+        st.warning("Only letters and spaces are allowed.")
+    else:
+        demographic, category, subcategory = classify_item(item_name)
+        # Reject if still "Others"
+        if category == "Others":
+            st.warning("Item not recognized as clothing.")
+        else:
+            new_item = {
+                "name": item_name.strip(),
+                "demographic": demographic,
+                "category": category,
+                "subcategory": subcategory
+            }
+            if new_item not in st.session_state.current_items:
+                st.session_state.current_items.append(new_item)
+            else:
+                st.warning("Duplicate item not allowed.")
 
-    return [int(x.strip()) for x in text.split(",") if x.strip().isdigit()]
+if st.button("Sort"):
+    st.session_state.current_items = bucket_sort(st.session_state.current_items)
 
-# ----------------------------
-# Sort function
-# ----------------------------
-def sort_data():
-    data = parse_input(st.session_state.input)
+if st.button("Clear All"):
+    st.session_state.current_items = []
 
-    st.session_state.original = data
-    st.session_state.sorted = bucket_sort(data)
+if st.session_state.current_items:
+    st.subheader("𝑭𝒊𝒏𝒅 𝒚𝒐𝒖𝒓 𝑺𝒕𝒚𝒍𝒆 𝑯𝒊𝒆𝒓𝒂𝒓𝒄𝒉𝒚 𝒃𝒆𝒍𝒐𝒘:")
+    current_demo = None
+    current_cat = None
+    current_sub = None
 
-# ----------------------------
-# Clear function
-# ----------------------------
-def clear_data():
-    st.session_state.input = ""
-    st.session_state.original = []
-    st.session_state.sorted = []
+    for item in st.session_state.current_items:
+        if item["demographic"] != current_demo:
+            current_demo = item["demographic"]
+            st.markdown(f"### {current_demo}")
+            current_cat = None
+            current_sub = None
 
-# ----------------------------
-# Buttons
-# ----------------------------
-st.button("Sort", on_click=sort_data)
-st.button("Clear", on_click=clear_data)
+        if item["category"] != current_cat:
+            current_cat = item["category"]
+            st.markdown(f"**{current_cat}**")
+            current_sub = None
 
-# ----------------------------
-# Display
-# ----------------------------
-st.subheader("Original Data")
-st.write(st.session_state.original)
+        if item["subcategory"] != current_sub:
+            current_sub = item["subcategory"]
+            st.markdown(f"*{current_sub}*")
 
-st.subheader("Sorted Data")
-st.write(st.session_state.sorted)
+        st.write(f"- {item['name']}")
+
