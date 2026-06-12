@@ -8,27 +8,32 @@ st.set_page_config(
 st.header("Exercise 2")
 
 
+
 def sort_numbers():
-    # TODO: Task 1
-    #
-    # Read the numbers entered by the user from session_state
+    # check if input exists
+    if "numbers" not in st.session_state or not st.session_state.numbers:
+        return  # do nothing if empty / not generated
+
     numbers: str = st.session_state.numbers
 
-    # Create the list of integers from the string
     str_list = numbers.split(",")
+
     array_int: list[int] = []
+
     for i in str_list:
-        array_int.append(int(i))
+        i = i.strip()
+        if i:
+            try:
+                array_int.append(int(i))
+            except ValueError:
+                continue  # ignore invalid entries
 
-    # call my_sort() to sort the list of integers
-    my_sort(array_int)
+    sorted_array = my_sort(array_int)
 
-    # call create_string() to convert the list to a single string
-    array_str = create_string(array_int)
-
-    # store into session_state
+    array_str = create_string(sorted_array)
 
     st.session_state['sorted_numbers'] = array_str
+
 
 
 def clear():

@@ -32,24 +32,27 @@ def generate():
 def sort_generated_numbers():
     # TODO: Task 2
     #
-    # Retrieves the generated number from the session_state
+    if "numbers" not in st.session_state or not st.session_state.numbers: # check if numbers exist in session_state
+        
+        return  # ignore if never press sort but pressed generate 
+
     numbers: str = st.session_state.numbers
 
-    # Write code to create a list of integers
-    # Turn the string back into a list of ints so we can actually sort it
-    # Splitting by spaces (change to ',' if the string is comma-separated)
-    
     numbers = numbers.rstrip(".")
-    array_int = [int(x.strip()) for x in numbers.split(",")]
+    array_int = []
 
-    # Sort the list using my_sort() function
+    for x in numbers.split(","):
+        x = x.strip()
+        if x:
+            array_int.append(int(x))
+
     sorted_array = my_sort(array_int)
 
-    # convert the list to a single string by calling create_string() funcation
     array_str: str = create_string(sorted_array)
 
-    # store in session_state
     st.session_state['sorted_numbers'] = array_str
+
+
 
 
 def clear():
