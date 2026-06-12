@@ -19,14 +19,8 @@ def sort_numbers():
     str_list = numbers.split(",")
 
     array_int: list[int] = []
-
     for i in str_list:
-        i = i.strip()
-        if i:
-            try:
-                array_int.append(int(i))
-            except ValueError:
-                continue  # ignore invalid entries
+        array_int.append(int(i))
 
     sorted_array = my_sort(array_int)
 
